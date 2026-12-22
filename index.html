@@ -1,0 +1,1550 @@
+
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TWO COFFE - JUST FOR ME AND YOU</title>
+<link rel="icon" type="image/png" href="images/tw-coffee-logo.png">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f8f5f0;
+    color: #30251f;
+}
+
+header {
+    background: #35241d;
+    color: white;
+    padding: 17px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 27px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.logo img {
+    width: 58px;
+    height: 58px;
+    object-fit: cover;
+    border-radius: 50%;
+    background: #fff4e4;
+    border: 2px solid #d5a66b;
+}
+
+.cart-btn {
+    background: #d5a66b;
+    color: #302016;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.banner {
+    background: linear-gradient(120deg, #241710, #81563c);
+    color: white;
+    padding: 85px 15px;
+    text-align: center;
+}
+
+.banner-logo {
+    display: block;
+    width: 245px;
+    height: 245px;
+    max-width: 72vw;
+    object-fit: contain;
+    margin: 0 auto 8px;
+}
+
+.slogan {
+    color: #e4bd8e;
+    font-size: 17px;
+    margin-top: 15px;
+    font-style: italic;
+    letter-spacing: 2px;
+}
+
+.banner p {
+    margin-top: 18px;
+    font-size: 17px;
+}
+
+.container {
+    padding: 40px 7%;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 30px;
+    margin-bottom: 30px;
+}
+
+.category-nav {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 35px;
+}
+
+.category-nav button {
+    padding: 12px 22px;
+    border: 1px solid #754b32;
+    border-radius: 25px;
+    background: white;
+    color: #754b32;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.category-nav button.active,
+.category-nav button:hover {
+    background: #754b32;
+    color: white;
+}
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.product {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px #00000012;
+    transition: 0.3s;
+}
+
+.product:hover {
+    transform: translateY(-5px);
+}
+
+.product img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+}
+
+.product-info {
+    padding: 20px;
+}
+
+.product-info h3 {
+    font-size: 21px;
+    margin-bottom: 10px;
+}
+
+.category-label {
+    color: #97704e;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.price {
+    color: #a35d28;
+    font-size: 20px;
+    font-weight: bold;
+    margin: 15px 0;
+}
+
+.size-select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+    margin-top: 5px;
+    margin-bottom: 10px;
+    background: white;
+}
+
+.add-btn {
+    background: #75452c;
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 8px;
+    width: 100%;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.add-btn:hover {
+    background: #442719;
+}
+
+
+/* PRODUCT DETAIL MODAL */
+.product img, .product-info h3 {
+    cursor: pointer;
+}
+.detail-btn {
+    width: 100%;
+    margin-top: 9px;
+    padding: 10px 12px;
+    border: 1px solid #75452c;
+    border-radius: 8px;
+    background: #fffaf5;
+    color: #75452c;
+    cursor: pointer;
+    font-weight: bold;
+}
+.detail-btn:hover {
+    background: #f0e4d9;
+}
+.detail-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    background: rgba(28, 18, 13, .68);
+    padding: 20px;
+    align-items: center;
+    justify-content: center;
+}
+.detail-overlay.show {
+    display: flex;
+}
+.detail-modal {
+    position: relative;
+    width: min(760px, 100%);
+    max-height: 90vh;
+    overflow-y: auto;
+    background: #fffdf9;
+    border-radius: 18px;
+    box-shadow: 0 15px 50px #0005;
+}
+.detail-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 2;
+    width: 36px;
+    height: 36px;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(53,36,29,.88);
+    color: white;
+    font-size: 21px;
+    cursor: pointer;
+}
+.detail-layout {
+    display: grid;
+    grid-template-columns:  minmax(220px,  .9fr) 1.1fr;
+}
+.detail-image {
+    width: 100%;
+    height: 100%;
+    min-height: 390px;
+    object-fit: cover;
+}
+.detail-content {
+    padding: 30px;
+}
+.detail-content h2 {
+    color: #35241d;
+    margin: 7px 0 12px;
+}
+.detail-description {
+    color: #6c5a4e;
+    line-height: 1.6;
+    margin-bottom: 18px;
+}
+.detail-content h4 {
+    color: #75452c;
+    margin: 17px 0 8px;
+}
+.detail-content ul {
+    padding-left: 20px;
+    color: #49382e;
+    line-height: 1.7;
+}
+.detail-volume {
+    background: #f4ece3;
+    border-radius: 9px;
+    padding: 10px 12px;
+    color: #75452c;
+    font-weight: bold;
+}
+.detail-content .add-btn {
+    margin-top: 20px;
+}
+@media(max-width: 600px) {
+    .detail-overlay { padding: 10px; }
+    .detail-layout { grid-template-columns: 1fr; }
+    .detail-image { height: 220px; min-height: 0; }
+    .detail-content { padding: 20px; }
+}
+
+/* CART */
+.cart {
+    background: white;
+    margin-top: 50px;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px #00000010;
+}
+
+.cart h2 {
+    margin-bottom: 20px;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #eee;
+    padding: 17px 0;
+    gap: 12px;
+}
+
+.quantity button {
+    padding: 6px 10px;
+    cursor: pointer;
+    border: none;
+    background: #eee1d4;
+    border-radius: 5px;
+}
+
+.remove {
+    color: #d33;
+    border: none;
+    background: none;
+    cursor: pointer;
+}
+
+.total {
+    text-align: right;
+    font-size: 23px;
+    font-weight: bold;
+    color: #a35d28;
+    margin-top: 25px;
+}
+
+.checkout {
+    display: block;
+    margin: 20px 0 0 auto;
+    padding: 14px 30px;
+    background: #b47742;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* CHAT */
+.chat-button {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    background: #75452c;
+    color: white;
+    border: none;
+    padding: 15px 22px;
+    border-radius: 30px;
+    cursor: pointer;
+    z-index: 100;
+    font-weight: bold;
+    box-shadow: 0 4px 12px #0003;
+}
+
+.chat-box {
+    display: none;
+    position: fixed;
+    right: 25px;
+    bottom: 90px;
+    width: 330px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 4px 20px #0003;
+    overflow: hidden;
+    z-index: 100;
+}
+
+.chat-header {
+    background: #75452c;
+    color: white;
+    padding: 17px;
+    font-weight: bold;
+    display: flex;
+    justify-content: space-between;
+}
+
+.chat-messages {
+    height: 260px;
+    padding: 15px;
+    overflow-y: auto;
+}
+
+.chat-input {
+    display: flex;
+    border-top: 1px solid #ddd;
+}
+
+.chat-input input {
+    flex: 1;
+    min-width: 0;
+    padding: 13px;
+    border: none;
+    outline: none;
+}
+
+.chat-input button {
+    background: #75452c;
+    color: white;
+    border: none;
+    padding: 12px 17px;
+    cursor: pointer;
+}
+
+.message {
+    background: #f0e4d9;
+    padding: 11px;
+    border-radius: 10px;
+    margin-bottom: 12px;
+    max-width: 90%;
+    overflow-wrap: anywhere;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.user-message {
+    background: #d9edcf;
+    margin-left: auto;
+}
+
+/* FOOTER */
+footer {
+    background: #35241d;
+    color: white;
+    text-align: center;
+    padding: 30px;
+    margin-top: 50px;
+}
+
+footer p {
+    margin: 7px;
+}
+
+@media(max-width: 850px) {
+    .products {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 550px) {
+    .products {
+        grid-template-columns: 1fr;
+    }
+
+    .banner-logo {
+        width: 205px;
+        height: 205px;
+    }
+
+    header {
+        padding: 15px;
+    }
+
+    .logo {
+        font-size: 18px;
+        gap: 8px;
+        letter-spacing: 1px;
+    }
+
+    .logo img {
+        width: 46px;
+        height: 46px;
+    }
+
+    .cart-item {
+        flex-wrap: wrap;
+    }
+
+    .chat-box {
+        right: 10px;
+        width: calc(100% - 20px);
+    }
+}
+.note-box { flex-basis: 100%; }
+.note-box input { width: 100%; padding: 10px; border: 1px solid #ddcbbb; border-radius: 8px; font-size: 16px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.chips button { padding: 7px 12px; border: 1px solid #b47742; border-radius: 20px; background: white; color: #7a4a22; cursor: pointer; }
+.chips button.on { background: #b47742; color: white; }
+.cart-item { flex-wrap: wrap; }
+.pay-overlay { display: none; position: fixed; inset: 0; background: #000a; z-index: 2000; padding: 16px; overflow-y: auto; }
+.pay-box { background: white; max-width: 380px; margin: auto; padding: 20px; border-radius: 15px; text-align: center; }
+.pay-box img { width: 100%; max-width: 300px; margin: 12px 0; }
+#payOrder { white-space: pre-line; text-align: left; overflow-wrap: anywhere; }
+.pay-box .checkout { width: 100%; margin: 10px 0; }
+.product { display: flex; flex-direction: column; }
+.product-info { flex: 1; display: flex; flex-direction: column; }
+.product-info h3 { line-height: 1.3; min-height: 2.6em; }
+.product-info .size-select { height: 42px; }
+.product-info .price { margin-top: auto; }
+.toast { display: none; position: fixed; top: 90px; right: 16px; max-width: calc(100% - 32px); z-index: 3000; background: #35241d; color: white; padding: 12px 16px; border-radius: 10px; }
+.toast button { margin-left: 12px; background: none; border: none; color: #f0c58d; font-weight: bold; cursor: pointer; }
+.ship { margin-top: 20px; display: grid; gap: 10px; }
+.ship input:not([type=radio]), .ship textarea { width: 100%; padding: 11px; border: 1px solid #ddcbbb; border-radius: 8px; font-size: 16px; }
+.history button { display: block; width: 100%; text-align: left; margin-top: 8px; padding: 10px; border: 1px solid #ddcbbb; border-radius: 8px; background: white; cursor: pointer; }
+.history { margin-top: 20px; }
+.order { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; padding: 10px; border: 1px solid #ddcbbb; border-radius: 8px; }
+.history .order button { display: inline-block; width: auto; margin: 0; }
+.history .order .order-head { flex: 1 1 240px; text-align: left; border: none; padding: 8px 0; }
+.order-items { flex-basis: 100%; white-space: pre-line; overflow-wrap: anywhere; }
+.history .order .got { background: #2f7d46; border-color: #2f7d46; color: white; }
+.order.missing { background: #fdeaea; border-color: #d33; color: #a51d1d; }
+.order.missing .order-head { background: transparent; color: #a51d1d; }
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+    <div class="logo"><img src="images/tw-coffee-logo.png" alt="Logo TW Coffee"> <span>TWO COFFEE</span></div>
+
+    <button class="cart-btn" onclick="goToCart()">
+        🛒 Giỏ hàng (<span id="cart-count">0</span>)
+    </button>
+</header>
+
+<!-- BANNER -->
+<section class="banner">
+    <img class="banner-logo" src="images/tw-coffee-logo.png" alt="Logo TW Coffee">
+
+    <div class="slogan">
+        TWO COFFE - JUST FOR ME AND YOU
+    </div>
+
+    <p>Ngon hơn người yêu cũ của bạn</p>
+</section>
+
+<!-- MENU -->
+<div class="container">
+
+    <h2 class="section-title">OUR MENU</h2>
+
+    <div class="category-nav" id="categoryNav"></div>
+
+    <div class="products" id="products"></div>
+
+    <!-- GIỎ HÀNG -->
+    <div class="cart" id="cart">
+
+        <h2>🛒 GIỎ HÀNG CỦA BẠN</h2>
+
+        <div id="cart-items">
+            <p>Giỏ hàng đang trống!</p>
+        </div>
+
+        <div class="total">
+            Tổng tiền:
+            <span id="total">0đ</span>
+        </div>
+
+        <form class="ship" id="shipForm" onsubmit="return false">
+            <h3>Thông tin nhận hàng</h3>
+            <div>
+                <label><input type="radio" name="method" value="pickup" checked onchange="renderCart()"> Nhận tại quán</label>
+                &nbsp;
+                <label><input type="radio" name="method" value="delivery" onchange="renderCart()"> Giao tận nơi</label>
+            </div>
+            <input id="cusName" required placeholder="Tên người nhận" aria-label="Tên người nhận" autocomplete="name">
+            <input id="cusPhone" required type="tel" pattern="0[0-9]{9}" title="10 số, bắt đầu bằng 0" placeholder="Số điện thoại" aria-label="Số điện thoại" autocomplete="tel">
+            <textarea id="cusAddress" placeholder="Địa chỉ giao hàng" aria-label="Địa chỉ giao hàng"></textarea>
+            <p id="shipLine"></p>
+        </form>
+
+        <button class="checkout" onclick="checkout()">
+            THANH TOÁN
+        </button>
+
+        <div class="history" id="history"></div>
+
+    </div>
+
+</div>
+
+
+<!-- CHI TIẾT SẢN PHẨM -->
+<div class="detail-overlay" id="productDetail" onclick="closeProductDetail(event)">
+    <div class="detail-modal" role="dialog" aria-modal="true" aria-labelledby="detailName" onclick="event.stopPropagation()">
+        <button class="detail-close" onclick="closeProductDetail()" aria-label="Đóng">×</button>
+        <div class="detail-layout">
+            <img class="detail-image" id="detailImage" src="" alt="">
+            <div class="detail-content">
+                <div class="category-label" id="detailCategory"></div>
+                <h2 id="detailName"></h2>
+                <p class="detail-description" id="detailDescription"></p>
+                <div class="price" id="detailPrice"></div>
+                <select class="size-select" id="detailSize" aria-label="Chọn size"></select>
+                <h4>Thành phần</h4>
+                <ul id="detailIngredients"></ul>
+                <h4>Thông tin sản phẩm</h4>
+                <p class="detail-volume" id="detailVolume"></p>
+                <p class="detail-description" style="margin:12px 0 0"><b>Hương vị:</b> <span id="detailTaste"></span></p>
+                <p class="detail-description" style="margin:8px 0 0" id="detailNote"></p>
+                <button class="add-btn" id="detailAddButton">+ Thêm vào giỏ hàng</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- CHAT SUPPORT -->
+<button class="chat-button" onclick="toggleChat()">
+    💬 Nhắn tin hỗ trợ
+</button>
+
+<div class="chat-box" id="chatBox">
+
+    <div class="chat-header">
+        <span>☕ TWO COFFEE - Hỗ trợ</span>
+
+        <span onclick="toggleChat()" style="cursor:pointer">
+            ✖
+        </span>
+    </div>
+
+    <div class="chat-messages" id="messages">
+        <div class="message">
+            Xin chào! Chào mừng bạn đến với TWO COFFEE.
+            Chúng tôi có thể hỗ trợ gì cho bạn?
+        </div>
+    </div>
+
+    <div class="chat-input">
+
+        <input
+            type="text"
+            id="chatInput"
+            placeholder="Nhập tin nhắn..."
+            onkeydown="if(event.key==='Enter') sendMessage()"
+        >
+
+        <button onclick="sendMessage()">Gửi</button>
+
+    </div>
+
+</div>
+
+<!-- THANH TOÁN QR -->
+<div class="pay-overlay" id="payOverlay">
+    <div class="pay-box" role="dialog" aria-modal="true" aria-label="Thanh toán">
+        <h2>Quét mã để chuyển tiền</h2>
+        <img src="images/qr-thanh-toan.png" alt="Mã VietQR của TWO COFFEE">
+        <p>Số tiền: <b id="payTotal"></b></p>
+        <p>Nội dung chuyển khoản: <b id="payCode"></b></p>
+        <p id="payOrder"></p>
+        <button class="checkout" id="payConfirm" onclick="confirmPayment()">Tôi đã chuyển khoản</button>
+        <button class="remove" onclick="closePayment()">Đóng</button>
+    </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<!-- FOOTER -->
+<footer>
+    <img src="images/tw-coffee-logo.png" alt="Logo TW Coffee" style="width:120px;height:120px;object-fit:cover;border-radius:50%;margin-bottom:12px;border:3px solid #d5a66b;">
+    <h2>TWO COFFEE</h2>
+
+    <p>TWO COFFE - JUST FOR ME AND YOU</p>
+
+    <p>Hotline hỗ trợ: 0942616871</p>
+
+    <p>© 2026 TWO COFFEE. All rights reserved.</p>
+</footer>
+
+<script>
+
+// ===================================
+// DANH SÁCH SẢN PHẨM
+// ===================================
+
+const products = [
+
+    // CÀ PHÊ
+    {
+        name: "Cà phê đen",
+        category: "Cà phê",
+        prices: {"Không size": 30000},
+        image: "images/01.webp"
+    },
+    {
+        name: "Cà phê xỉu",
+        category: "Cà phê",
+        prices: {"Không size": 39000},
+        image: "images/02.webp"
+    },
+    {
+        name: "Cà phê sữa",
+        category: "Cà phê",
+        prices: {"Không size": 35000},
+        image: "images/03.webp"
+    },
+    {
+        name: "Cafe muối",
+        category: "Cà phê",
+        prices: {"Không size": 45000},
+        image: "images/04.webp"
+    },
+    {
+        name: "Capuchino",
+        category: "Cà phê",
+        prices: {"Không size": 60000},
+        image: "images/05.webp"
+    },
+
+    // MATCHA
+    {
+        name: "Matcha Latte",
+        category: "Matcha",
+        prices: {"Size M": 55000, "Size L": 65000},
+        image: "images/06.webp"
+    },
+    {
+        name: "Bơ Matcha",
+        category: "Matcha",
+        prices: {"Không size": 55000},
+        image: "images/07.webp"
+    },
+    {
+        name: "Matcha kem sữa",
+        category: "Matcha",
+        prices: {"Size M": 65000, "Size L": 75000},
+        image: "images/08.webp"
+    },
+
+    // TRÀ SỮA
+    {
+        name: "Trà xoài",
+        category: "Trà trái cây",
+        prices: {"Size M": 45000, "Size L": 55000},
+        image: "images/09.webp"
+    },
+    {
+        name: "Trà sen Macchiato",
+        category: "Trà trái cây",
+        prices: {"Size M": 55000, "Size L": 60000},
+        image: "images/10.webp"
+    },
+    {
+        name: "Trà đào",
+        category: "Trà trái cây",
+        prices: {"Không size": 30000},
+        image: "images/11.webp"
+    },
+    {
+        name: "Trà sữa truyền thống",
+        category: "Trà sữa",
+        prices: {"Không size": 25000},
+        image: "images/12.webp"
+    },
+    {
+        name: "Trà sữa đường đen",
+        category: "Trà sữa",
+        prices: {"Size M": 35000, "Size L": 43000},
+        image: "images/13.webp"
+    },
+    {
+        name: "Trà sữa lài",
+        category: "Trà sữa",
+        prices: {"Size M": 45000, "Size L": 50000},
+        image: "images/14.webp"
+    },
+    {
+        name: "Trà sữa ô long",
+        category: "Trà sữa",
+        prices: {"Size M": 49000, "Size L": 53000},
+        image: "images/15.webp"
+    },
+
+    // BÁNH
+    {
+        name: "Tiramisu",
+        category: "Bánh",
+        prices: {"Không size": 50000},
+        image: "https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?w=700"
+    },
+    {
+        name: "Flan",
+        category: "Bánh",
+        prices: {"Không size": 12000},
+        image: "images/16.webp"
+    },
+    {
+        name: "Bánh Croissant",
+        category: "Bánh",
+        prices: {"Không size": 80000},
+        image: "https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=700"
+    },
+    {
+        name: "Bánh kem cà phê muối",
+        category: "Bánh",
+        prices: {"Không size": 50000},
+        image: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=700"
+    },
+    {
+        name: "Panna Cotta",
+        category: "Bánh",
+        prices: {"Không size": 20000},
+        image: "https://images.unsplash.com/photo-1488477181946-6428a0291777?w=700"
+    },
+    {
+        name: "Cheese Cake",
+        category: "Bánh",
+        prices: {"Không size": 45000},
+        image: "https://images.unsplash.com/photo-1533134242443-d4fd215305ad?w=700"
+    }
+
+];
+
+
+// ===================================
+// THÔNG TIN CHI TIẾT SẢN PHẨM
+// ===================================
+const productDetails = {
+    "Cà phê đen": {
+        description: "Cà phê nguyên chất được pha đậm đà, mang hương thơm đặc trưng và vị đắng nhẹ.",
+        ingredients: ["Cà phê nguyên chất", "Nước nóng", "Đường (tùy chọn)", "Đá viên (nếu dùng lạnh)"],
+        taste: "Đắng đậm, thơm nồng, hậu vị nhẹ.",
+        volume: "Size S (350 ml)",
+        note: "Có thể tùy chỉnh lượng đường và đá."
+    },
+    "Cà phê xỉu": {
+        description: "Sự kết hợp giữa cà phê đậm đà và lượng sữa đặc béo ngọt, tạo nên hương vị hài hòa.",
+        ingredients: ["Cà phê nguyên chất", "Sữa đặc", "Sữa tươi", "Đá viên (nếu dùng lạnh)"],
+        taste: "Ngọt béo, thơm nhẹ mùi cà phê.",
+        volume: "Size S (350 ml)",
+        note: "Có thể tùy chỉnh lượng sữa và đá."
+    },
+    "Cà phê sữa": {
+        description: "Cà phê đậm đà hòa quyện cùng sữa đặc béo ngậy, mang đến thức uống quen thuộc và hấp dẫn.",
+        ingredients: ["Cà phê nguyên chất", "Sữa đặc", "Đá viên (nếu dùng lạnh)"],
+        taste: "Đắng nhẹ, ngọt béo.",
+        volume: "Size S (350 ml)",
+        note: "Có thể tùy chỉnh lượng đường và đá."
+    },
+    "Cafe muối": {
+        description: "Cà phê đậm đà kết hợp cùng lớp kem muối béo mịn, tạo nên hương vị độc đáo và khó quên.",
+        ingredients: ["Cà phê nguyên chất", "Sữa đặc", "Kem béo", "Muối", "Đá viên"],
+        taste: "Đắng nhẹ, béo ngậy, mặn ngọt hài hòa.",
+        volume: "Size S (350 ml)",
+        note: "Có thể tùy chỉnh lượng đá."
+    },
+    "Capuchino": {
+        description: "Thức uống cà phê phong cách Ý kết hợp giữa Espresso, sữa nóng và lớp bọt sữa mềm mịn.",
+        ingredients: ["Cà phê Espresso", "Sữa tươi", "Bọt sữa", "Bột cacao (tùy chọn)"],
+        taste: "Cà phê thơm nhẹ, béo ngậy từ sữa.",
+        volume: "Size S (350 ml)",
+        note: "Thường dùng nóng."
+    },
+    "Matcha Latte": {
+        description: "Matcha thơm dịu hòa quyện cùng sữa tươi béo nhẹ, tạo nên thức uống thanh mát và hấp dẫn.",
+        ingredients: ["Bột matcha", "Sữa tươi", "Đường hoặc syrup", "Đá viên (nếu dùng lạnh)"],
+        taste: "Matcha thanh nhẹ, béo ngọt hài hòa.",
+        volume: "Size M: 400 ml · Size L: 500 ml",
+        note: "Có thể tùy chỉnh lượng đường và đá."
+    },
+    "Bơ Matcha": {
+        description: "Sự kết hợp giữa hương vị béo ngậy của bơ và vị matcha thơm dịu, mang đến thức uống độc đáo.",
+        ingredients: ["Bột matcha", "Bơ", "Sữa tươi", "Sữa đặc", "Đá viên"],
+        taste: "Béo ngậy, thơm bơ, hậu vị matcha nhẹ.",
+        volume: "Size L (500 ml)",
+        note: "Có thể tùy chỉnh lượng ngọt."
+    },
+    "Matcha kem sữa": {
+        description: "Matcha thơm dịu kết hợp cùng lớp kem sữa mềm mịn, tạo nên sự hòa quyện giữa vị thanh nhẹ và béo ngậy.",
+        ingredients: ["Bột matcha", "Sữa tươi", "Kem sữa", "Đường hoặc syrup", "Đá viên"],
+        taste: "Matcha thanh nhẹ, kem sữa béo ngọt.",
+        volume: "Size M: 400 ml · Size L: 500 ml",
+        note: "Có thể tùy chỉnh lượng đường và đá."
+    },
+    "Trà xoài": {
+        description: "Trà thơm dịu kết hợp cùng xoài ngọt thanh, mang đến thức uống trái cây tươi mát và sảng khoái.",
+        ingredients: ["Trà nền", "Xoài tươi hoặc syrup xoài", "Đường hoặc syrup", "Đá viên"],
+        taste: "Ngọt thanh, chua nhẹ, thơm mùi xoài.",
+        volume: "Size M: 400 ml · Size L: 500 ml",
+        note: "Có thể tùy chỉnh lượng đường và đá."
+    },
+    "Trà sen Macchiato": {
+        description: "Trà sen thơm dịu kết hợp cùng lớp kem Macchiato béo mịn, tạo nên hương vị thanh tao và độc đáo.",
+        ingredients: ["Trà sen", "Kem Macchiato", "Đường hoặc syrup", "Đá viên"],
+        taste: "Thơm hương sen, béo mặn nhẹ từ lớp kem.",
+        volume: "Size M: 400 ml · Size L: 500 ml",
+        note: "Có thể tùy chỉnh lượng đường và đá."
+    },
+    "Trà đào": {
+        description: "Trà thanh mát kết hợp cùng hương đào thơm ngọt và những miếng đào hấp dẫn.",
+        ingredients: ["Trà nền", "Đào ngâm", "Syrup đào", "Đường", "Đá viên"],
+        taste: "Ngọt thanh, chua nhẹ, thơm mùi đào.",
+        volume: "Size L (500 ml)",
+        note: "Có thể tùy chỉnh lượng đường và đá."
+    },
+    "Trà sữa truyền thống": {
+        description: "Trà sữa truyền thống với hương trà thơm đặc trưng kết hợp cùng vị sữa béo ngọt, phù hợp với mọi sở thích.",
+        ingredients: ["Trà đen", "Bột sữa hoặc sữa", "Đường", "Đá viên"],
+        taste: "Ngọt béo, thơm vị trà truyền thống.",
+        volume: "Size L (500 ml)",
+        note: "Có thể tùy chỉnh lượng đường và đá."
+    },
+    "Trà sữa đường đen": {
+        description: "Trà sữa béo ngậy kết hợp cùng đường đen đậm vị, mang đến hương vị ngọt thơm đặc trưng.",
+        ingredients: ["Trà nền", "Sữa tươi hoặc bột sữa", "Đường đen", "Đá viên"],
+        taste: "Ngọt đậm, béo thơm, có hương caramel từ đường đen.",
+        volume: "Size M: 400 ml · Size L: 500 ml",
+        note: "Có thể tùy chỉnh lượng đường và đá."
+    },
+    "Trà sữa lài": {
+        description: "Trà sữa kết hợp cùng trà lài thơm dịu, tạo nên thức uống thanh nhẹ và béo ngọt hài hòa.",
+        ingredients: ["Trà lài", "Bột sữa hoặc sữa", "Đường", "Đá viên"],
+        taste: "Thơm hương hoa lài, béo nhẹ, ngọt thanh.",
+        volume: "Size M: 400 ml · Size L: 500 ml",
+        note: "Có thể tùy chỉnh lượng đường và đá."
+    },
+    "Trà sữa ô long": {
+        description: "Trà ô long có hương thơm đặc trưng hòa quyện cùng vị sữa béo nhẹ, mang đến thức uống đậm đà và dễ thưởng thức.",
+        ingredients: ["Trà ô long", "Bột sữa hoặc sữa", "Đường", "Đá viên"],
+        taste: "Thơm trà ô long, béo nhẹ, ngọt dịu.",
+        volume: "Size M: 400 ml · Size L: 500 ml",
+        note: "Có thể tùy chỉnh lượng đường và đá."
+    }
+};
+
+// ===================================
+// DANH MỤC SẢN PHẨM
+// ===================================
+
+const categories = [
+    "Tất cả",
+    "Cà phê",
+    "Matcha",
+    "Trà trái cây",
+    "Trà sữa",
+    "Kombucha",
+    "Bánh"
+];
+
+let currentCategory = "Tất cả";
+let cart = [];
+
+// ===================================
+// ĐỊNH DẠNG TIỀN
+// ===================================
+
+function formatMoney(number) {
+    return number.toLocaleString("vi-VN") + " VNĐ";
+}
+
+// ===================================
+// HIỂN THỊ DANH MỤC
+// ===================================
+
+function renderCategories() {
+
+    const nav = document.getElementById("categoryNav");
+
+    nav.innerHTML = categories.map(category => `
+        <button
+            class="${currentCategory === category ? 'active' : ''}"
+            onclick="filterCategory('${category}')">
+            ${category}
+        </button>
+    `).join("");
+
+}
+
+// ===================================
+// HIỂN THỊ SẢN PHẨM
+// ===================================
+
+function renderProducts() {
+
+    const container = document.getElementById("products");
+
+    let filtered = currentCategory === "Tất cả"
+        ? products.map((p, i) => ({...p, id: i}))
+        : products.map((p, i) => ({...p, id: i}))
+            .filter(p => p.category === currentCategory);
+
+    if (filtered.length === 0) {
+        container.innerHTML = `
+            <p style="grid-column:1/-1;text-align:center;padding:35px">
+                Menu Kombucha đang được cập nhật.
+                Vui lòng quay lại sau nhé!
+            </p>
+        `;
+        return;
+    }
+
+    container.innerHTML = filtered.map(product => {
+
+        const options = Object.entries(product.prices);
+
+        const sizeHTML = options.length > 1
+            ? `
+                <select class="size-select" id="size-${product.id}"
+                    onchange="updatePrice(${product.id})">
+                    ${options.map(([size, price]) =>
+                        `<option value="${size}">
+                            ${size} (${size === "Size M" ? "400 ml" : "500 ml"}) - ${formatMoney(price)}
+                        </option>`
+                    ).join("")}
+                </select>
+            `
+            : `
+                <p class="size-select" style="border:none">
+                    ${productDetails[product.name]?.volume || options[0][0]}
+                </p>
+            `;
+
+        return `
+            <div class="product">
+
+                <img src="${product.image}" alt="${product.name}"
+                    onclick="showProductDetail(${product.id})"
+                    onerror="this.style.display='none'">
+
+                <div class="product-info">
+
+                    <div class="category-label">
+                        ${product.category}
+                    </div>
+
+                    <h3 onclick="showProductDetail(${product.id})">${product.name}</h3>
+
+                    ${sizeHTML}
+
+                    <div class="price" id="price-${product.id}">
+                        ${formatMoney(options[0][1])}
+                    </div>
+
+                    <button class="detail-btn" onclick="showProductDetail(${product.id})">
+                        Xem thành phần & chi tiết
+                    </button>
+
+                    <button class="add-btn"
+                        onclick="addToCart(${product.id})">
+                        + Thêm vào giỏ hàng
+                    </button>
+
+                </div>
+            </div>
+        `;
+
+    }).join("");
+
+}
+
+
+// ===================================
+// XEM CHI TIẾT SẢN PHẨM
+// ===================================
+function showProductDetail(id) {
+    const product = products[id];
+    const detail = productDetails[product.name];
+    const overlay = document.getElementById("productDetail");
+    const options = Object.entries(product.prices);
+    const selectedSize = options.length > 1
+        ? document.getElementById("size-" + id).value
+        : options[0][0];
+    const selectedPrice = product.prices[selectedSize];
+
+    document.getElementById("detailImage").src = product.image;
+    document.getElementById("detailImage").alt = product.name;
+    document.getElementById("detailCategory").innerText = product.category;
+    document.getElementById("detailName").innerText = product.name;
+    document.getElementById("detailPrice").innerText = formatMoney(selectedPrice);
+    document.getElementById("detailDescription").innerText =
+        detail ? detail.description : "Thông tin sản phẩm đang được cập nhật.";
+    document.getElementById("detailIngredients").innerHTML = detail
+        ? detail.ingredients.map(item => `<li>${item}</li>`).join("")
+        : "<li>Thông tin thành phần đang được cập nhật.</li>";
+    document.getElementById("detailVolume").innerText =
+        detail ? detail.volume : "Theo lựa chọn của quán";
+    document.getElementById("detailTaste").innerText =
+        detail ? detail.taste : "Đang cập nhật";
+    document.getElementById("detailNote").innerText =
+        detail ? detail.note : "";
+    const sizeSelect = document.getElementById("detailSize");
+    sizeSelect.innerHTML = options.map(([size, price]) =>
+        `<option value="${size}">${size} - ${formatMoney(price)}</option>`).join("");
+    sizeSelect.value = selectedSize;
+    sizeSelect.style.display = options.length > 1 ? "" : "none";
+    sizeSelect.onchange = () =>
+        document.getElementById("detailPrice").innerText = formatMoney(product.prices[sizeSelect.value]);
+    document.getElementById("detailAddButton").onclick = function() {
+        addToCart(id, options.length > 1 ? sizeSelect.value : undefined);
+        closeProductDetail();
+    };
+
+    overlay.classList.add("show");
+    document.body.style.overflow = "hidden";
+}
+
+function closeProductDetail(event) {
+    if (event && event.target !== document.getElementById("productDetail")) return;
+    document.getElementById("productDetail").classList.remove("show");
+    document.body.style.overflow = "";
+}
+
+document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape") closeProductDetail();
+});
+
+// ===================================
+// LỌC DANH MỤC
+// ===================================
+
+function filterCategory(category) {
+
+    currentCategory = category;
+
+    renderCategories();
+    renderProducts();
+
+}
+
+// ===================================
+// CẬP NHẬT GIÁ THEO SIZE
+// ===================================
+
+function updatePrice(id) {
+
+    const select = document.getElementById("size-" + id);
+
+    const size = select.value;
+
+    const price = products[id].prices[size];
+
+    document.getElementById("price-" + id).innerText =
+        formatMoney(price);
+
+}
+
+// ===================================
+// THÊM VÀO GIỎ HÀNG
+// ===================================
+
+function addToCart(id, chosenSize) {
+
+    const product = products[id];
+
+    let size = Object.keys(product.prices)[0];
+
+    if (Object.keys(product.prices).length > 1) {
+        size = chosenSize || document.getElementById("size-" + id).value;
+    }
+
+    const price = product.prices[size];
+
+    const key = id + "-" + size;
+
+    let item = cart.find(p => p.key === key);
+
+    if (item) {
+        item.quantity++;
+    } else {
+        cart.push({
+            key: key,
+            id: id,
+            name: product.name,
+            size: size,
+            price: price,
+            quantity: 1
+        });
+    }
+
+    renderCart();
+
+    showToast("Đã thêm " + product.name, true);
+
+}
+
+// ===================================
+// GHI CHÚ MÓN
+// ===================================
+
+const QUICK_NOTES = ["Giảm 50% đường", "Giảm 50% đá", "Đá riêng", "Không đường", "Không đá"];
+
+// Các lựa chọn trái ngược nhau: chọn cái này thì bỏ cái kia
+const CONFLICTS = [[3], [4], [4], [0], [1, 2]];
+
+function noteParts(note) {
+    return (note || "").split(",").map(p => p.trim()).filter(Boolean);
+}
+
+function setNote(index, value) {
+    cart[index].note = value;
+    const parts = noteParts(value);
+    document.getElementById("note-" + index).nextElementSibling
+        .querySelectorAll("button")
+        .forEach((b, i) => b.classList.toggle("on", parts.includes(QUICK_NOTES[i])));
+}
+
+function quickNote(index, i) {
+    const phrase = QUICK_NOTES[i];
+    let parts = noteParts(cart[index].note);
+    if (parts.includes(phrase)) {
+        parts = parts.filter(p => p !== phrase);
+    } else {
+        const drop = CONFLICTS[i].map(j => QUICK_NOTES[j]);
+        parts = parts.filter(p => !drop.includes(p)).concat(phrase);
+    }
+    const input = document.getElementById("note-" + index);
+    input.value = parts.join(", ");
+    setNote(index, input.value);
+}
+
+// ===================================
+// HIỂN THỊ GIỎ HÀNG
+// ===================================
+
+function renderCart() {
+
+    const cartItems = document.getElementById("cart-items");
+
+    let count = 0;
+    let total = 0;
+
+    cartItems.innerHTML = "";
+
+    if (cart.length === 0) {
+        cartItems.innerHTML = "<p>Giỏ hàng đang trống!</p>";
+    }
+
+    cart.forEach((item, index) => {
+
+        count += item.quantity;
+
+        total += item.price * item.quantity;
+
+        cartItems.innerHTML += `
+            <div class="cart-item">
+
+                <div>
+                    <b>${item.name}</b><br>
+                    <small>${item.size}</small><br>
+                    ${formatMoney(item.price)}
+                </div>
+
+                <div class="quantity">
+                    <button onclick="changeQty(${index}, -1)">-</button>
+
+                    ${item.quantity}
+
+                    <button onclick="changeQty(${index}, 1)">+</button>
+                </div>
+
+                <b>${formatMoney(item.price * item.quantity)}</b>
+
+                <button class="remove"
+                    onclick="removeItem(${index})">
+                    Xóa
+                </button>
+
+                <div class="note-box">
+                    <input id="note-${index}" value="${escapeHTML(item.note || "")}"
+                        placeholder="Ghi chú cho món này..." aria-label="Ghi chú"
+                        oninput="setNote(${index}, this.value)">
+                    <div class="chips">${QUICK_NOTES.map((q, i) => `
+                        <button type="button" class="${noteParts(item.note).includes(q) ? "on" : ""}"
+                            onclick="quickNote(${index}, ${i})">${q}</button>`).join("")}
+                    </div>
+                </div>
+
+            </div>
+        `;
+
+    });
+
+    document.getElementById("cart-count").innerText = count;
+
+    const delivery = isDelivery();
+    const address = document.getElementById("cusAddress");
+    address.style.display = delivery ? "" : "none";
+    address.required = delivery;
+    const fee = delivery && cart.length ? SHIP_FEE : 0;
+    document.getElementById("shipLine").innerText = "Phí ship: " + formatMoney(fee);
+    document.getElementById("total").innerText =
+        formatMoney(total + fee);
+
+}
+
+// ===================================
+// TĂNG GIẢM SỐ LƯỢNG
+// ===================================
+
+function changeQty(index, amount) {
+
+    cart[index].quantity += amount;
+
+    if (cart[index].quantity <= 0) {
+        cart.splice(index, 1);
+    }
+
+    renderCart();
+
+}
+
+// ===================================
+// XÓA SẢN PHẨM
+// ===================================
+
+function removeItem(index) {
+
+    cart.splice(index, 1);
+
+    renderCart();
+
+}
+
+// ===================================
+// ĐI ĐẾN GIỎ HÀNG
+// ===================================
+
+function goToCart() {
+
+    document.getElementById("cart").scrollIntoView({
+        behavior: "smooth"
+    });
+
+}
+
+// ===================================
+// ĐẶT HÀNG
+// ===================================
+
+const SHIP_FEE = 15000; // Đổi phí ship tại đây
+const STORE_KEY = "twocoffee-orders";
+let draftCode = null; // mã đơn của giỏ hàng đang đặt
+let openCode = null;  // đơn đang hiện QR
+let orders = [];
+try { orders = JSON.parse(localStorage.getItem(STORE_KEY)) || []; } catch (e) {}
+
+function isDelivery() {
+    return document.querySelector('input[name="method"]:checked').value === "delivery";
+}
+
+function saveOrders() {
+    orders = orders.slice(0, 5);
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(orders)); } catch (e) {}
+    renderHistory();
+}
+
+function renderHistory() {
+    const box = document.getElementById("history");
+    box.innerHTML = orders.length ? "<h3>Đơn gần đây</h3>" : "";
+    orders.forEach(o => {
+        const row = document.createElement("div");
+        row.className = "order" + (o.missing ? " missing" : "");
+        const add = (tag, className, text, onclick) => {
+            const el = document.createElement(tag);
+            el.className = className;
+            el.innerText = text;
+            if (onclick) el.onclick = onclick;
+            row.appendChild(el);
+        };
+        add("button", "order-head", o.code + ": " + formatMoney(o.total) + " (" +
+            (o.missing ? "chưa nhận được đơn" : o.paid ? "đã báo chuyển khoản" : "chờ chuyển khoản") + ")",
+            () => openOrder(o.code));
+        if (o.paid) {
+            add("button", "got", "Đã nhận được đơn", () => markReceived(o.code));
+            add("button", "", "Chưa nhận được đơn", () => markMissing(o.code));
+            // Đơn cũ chưa có "items": lấy phần món trong nội dung đơn
+            add("div", "order-items", o.items || o.text.split("\n\n")[0]);
+        }
+        box.appendChild(row);
+    });
+}
+
+function markReceived(code) {
+    orders = orders.filter(o => o.code !== code);
+    saveOrders();
+    showToast("Chúc bạn dùng ngon miệng và hẹn gặp lại!");
+}
+
+function markMissing(code) {
+    const order = orders.find(o => o.code === code);
+    if (!order) return;
+    order.missing = true;
+    saveOrders();
+    showToast("Xin lỗi vì bất tiện này, chúng tôi sẽ kiểm tra lại đơn của bạn.");
+}
+
+function checkout() {
+    if (cart.length === 0) {
+        showToast("Bạn chưa có sản phẩm trong giỏ hàng!");
+        return;
+    }
+    ["cusName", "cusPhone", "cusAddress"].forEach(id => {
+        const el = document.getElementById(id);
+        el.value = el.value.trim();
+    });
+    if (!document.getElementById("shipForm").reportValidity()) return;
+
+    const delivery = isDelivery();
+    const value = id => document.getElementById(id).value;
+    draftCode = draftCode || "TC" + Date.now().toString(36).slice(-6).toUpperCase();
+    const fee = delivery ? SHIP_FEE : 0;
+    const order = {
+        code: draftCode,
+        total: cart.reduce((sum, i) => sum + i.price * i.quantity, fee),
+        paid: false,
+        text: cart.map(i => i.name + " (" + i.size + ") x " + i.quantity +
+                (i.note ? "\n   Ghi chú: " + i.note : "")).join("\n") +
+            "\n\n" + value("cusName") + ", " + value("cusPhone") + "\n" +
+            (delivery ? "Giao đến: " + value("cusAddress") + "\nPhí ship: " + formatMoney(fee) : "Nhận tại quán")
+    };
+    orders = [order, ...orders.filter(o => o.code !== draftCode)];
+    saveOrders();
+    openOrder(draftCode);
+}
+
+function openOrder(code) {
+    const order = orders.find(o => o.code === code);
+    if (!order) return;
+    openCode = code;
+    document.getElementById("payCode").innerText = code;
+    document.getElementById("payTotal").innerText = formatMoney(order.total);
+    document.getElementById("payOrder").innerText = order.text;
+    document.getElementById("payConfirm").style.display = order.paid ? "none" : "";
+    document.getElementById("payOverlay").style.display = "block";
+}
+
+function closePayment() {
+    document.getElementById("payOverlay").style.display = "none";
+}
+
+function confirmPayment() {
+    const order = orders.find(o => o.code === openCode);
+    if (order) order.paid = true;
+    saveOrders();
+    closePayment();
+    if (openCode === draftCode) {
+        cart = [];
+        draftCode = null;
+        renderCart();
+    }
+    showToast("Cảm ơn bạn! Quán sẽ kiểm tra đơn " + openCode + ". Hotline: 0942616871");
+}
+
+let toastTimer;
+function showToast(message, withCart) {
+    const toast = document.getElementById("toast");
+    toast.innerText = message;
+    if (withCart) {
+        const button = document.createElement("button");
+        button.innerText = "Xem giỏ hàng";
+        button.onclick = () => { toast.style.display = "none"; goToCart(); };
+        toast.appendChild(button);
+    }
+    toast.style.display = "block";
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.style.display = "none", 4000);
+}
+
+// ===================================
+// CHAT HỖ TRỢ
+// ===================================
+
+function toggleChat() {
+
+    const chat = document.getElementById("chatBox");
+
+    chat.style.display =
+        chat.style.display === "block" ? "none" : "block";
+
+}
+
+// ===================================
+// GỬI TIN NHẮN
+// ===================================
+
+function sendMessage() {
+
+    const input = document.getElementById("chatInput");
+
+    const messages = document.getElementById("messages");
+
+    const text = input.value.trim();
+
+    if (text === "") return;
+
+    messages.innerHTML += `
+        <div class="message user-message">
+            ${escapeHTML(text)}
+        </div>
+    `;
+
+    input.value = "";
+
+    messages.scrollTop = messages.scrollHeight;
+
+    setTimeout(() => {
+
+        messages.innerHTML += `
+            <div class="message">
+                Cảm ơn bạn đã sử dụng dịch vụ bên tôi
+                mọi thắc mắc xin hãy liên hệ qua sđt:
+                0942616871
+            </div>
+        `;
+
+        messages.scrollTop = messages.scrollHeight;
+
+    }, 500);
+
+}
+
+// ===================================
+// BẢO VỆ NỘI DUNG TIN NHẮN
+// ===================================
+
+function escapeHTML(text) {
+
+    return text.replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    })[char]);
+
+}
+
+// ===================================
+// KHỞI ĐỘNG WEBSITE
+// ===================================
+
+renderCategories();
+renderProducts();
+renderCart();
+renderHistory();
+
+</script>
+
+</body>
+</html>
